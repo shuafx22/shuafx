@@ -113,7 +113,7 @@ Here's the full file with both new galleries added. Replace the placeholders (`d
       "date": "2026-12-08",
       "description": "CCDS JV vs. MVCA, 2026-27 season.",
       "lightroom": "https://lightroom.adobe.com/shares/982d9ab7d237443899f5b555e11ecc2f",
-      "cover": "thegman.jpg",
+      "cover": "Images/thegman.jpg",
       "photos": []
     },
     {
@@ -124,7 +124,7 @@ Here's the full file with both new galleries added. Replace the placeholders (`d
       "date": "2026-12-08",
       "description": "CCDS Varsity vs. MVCA, 2026-27 season.",
       "lightroom": "https://lightroom.adobe.com/shares/c24ceeaf24014b04bca7c4318816887b",
-      "cover": "teamvar1.jpg",
+      "cover": "Images/teamvar1.jpg",
       "photos": []
     }
   ]
