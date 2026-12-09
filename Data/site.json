@@ -110,10 +110,10 @@ Here's the full file with both new galleries added. Replace the placeholders (`d
       "title": "CCDS JV vs. MVCA",
       "category": "jv",
       "teams": "CCDS JV vs. MVCA",
-      "date": "YYYY-MM-DD",
+      "date": "2026-12-08",
       "description": "CCDS JV vs. MVCA, 2026-27 season.",
-      "lightroom": "PASTE_LIGHTROOM_LINK_HERE",
-      "cover": "Images/REPLACE_ME.jpg",
+      "lightroom": "https://lightroom.adobe.com/shares/982d9ab7d237443899f5b555e11ecc2f",
+      "cover": "thegman.jpg",
       "photos": []
     },
     {
@@ -121,14 +121,11 @@ Here's the full file with both new galleries added. Replace the placeholders (`d
       "title": "CCDS Varsity vs. MVCA",
       "category": "varsity-men",
       "teams": "CCDS Varsity vs. MVCA",
-      "date": "YYYY-MM-DD",
+      "date": "2026-12-08",
       "description": "CCDS Varsity vs. MVCA, 2026-27 season.",
-      "lightroom": "PASTE_LIGHTROOM_LINK_HERE",
-      "cover": "Images/REPLACE_ME.jpg",
+      "lightroom": "https://lightroom.adobe.com/shares/c24ceeaf24014b04bca7c4318816887b",
+      "cover": "teamvar1.jpg",
       "photos": []
     }
   ]
 }
-```
-
-If the varsity game was the women's team, change that entry's `category` to `"varsity-women"`.
