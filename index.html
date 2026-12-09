@@ -1,61 +1,103 @@
-<style>
-  :root { --blue: #2f6bff; --navy: #9ec5ff; --ink: #eaf1ff; }
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<title>SHUAFX | Sports Photography</title>
+<meta name="description" content="SHUAFX is the sports photography portfolio of Shua, shooting for CCDS in Cincinnati, Ohio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="index.html">SHUAFX</a>
+  <nav>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  /* No intro animation (the title wave is the only exception) */
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+<main>
+  <section class="hero" id="hero">
+    <div class="ph"></div>
+    <div class="hero-text">
+      <p id="tagline"></p>
+      <h1>SHUAFX</h1>
+    </div>
+  </section>
+
+  <section id="featured" class="band" hidden>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section id="portfolio" class="band">
+    <h2>Portfolio</h2>
+    <div class="chips" id="chips"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="about" class="band about">
+    <div class="about-photo"><div class="ph"></div></div>
+    <div class="about-text">
+      <h2>About me</h2>
+      <div id="about-body"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="band contact">
+    <h2>Contact</h2>
+    <p>Want photos from a game, or have a project in mind? Send me an email.</p>
+    <a class="email" id="email" href="#"></a>
+    <p><a id="insta" href="#" target="_blank" rel="noopener"></a></p>
+  </section>
+</main>
+
+<footer class="band foot">&copy; <span id="yr"></span> SHUAFX. All photographs are copyrighted and may not be used without permission.</footer>
+
+<script src="app.js"></script>
+<script>
+load().then(d => {
+  $('#tagline').textContent = d.site.tagline;
+  heroImage($('#hero .ph'), d.hero.image, d.hero.alt);
+  heroImage($('.about-photo .ph'), d.about.photo, d.about.alt);
+  d.about.paragraphs.forEach(p => $('#about-body').append(h('p', {}, p)));
+
+  const mail = $('#email');
+  mail.href = 'mailto:' + d.site.email; mail.textContent = d.site.email;
+  const ig = $('#insta');
+  ig.href = d.site.instagram; ig.textContent = 'Instagram: ' + d.site.instagram.split('/').filter(Boolean).pop();
+
+  if (d.featured.length) {
+    $('#featured').hidden = false;
+    d.featured.forEach(f => $('#strip').append(h('figure', {}, h('div', {class: 'ph'}), img(f.src, f.alt))));
   }
 
-  /* iPhone */
-  html { -webkit-text-size-adjust: 100%; background: #000; }
-  body {
-    background: #000 !important;
-    color: var(--ink) !important;
-    -webkit-tap-highlight-color: transparent;
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
+  let active = 'all';
+  const chips = $('#chips'), cards = $('#cards');
+  function draw() {
+    chips.replaceChildren(...[{id: 'all', name: 'All'}, ...d.categories].map(c =>
+      h('button', {class: c.id === active ? 'on' : '', onclick: () => { active = c.id; draw(); }}, c.name)));
+    const list = d.galleries.filter(g => active === 'all' || g.category === active)
+      .sort((a, b) => b.date.localeCompare(a.date));
+    cards.replaceChildren(...(list.length ? list.map(g => {
+      const cat = d.categories.find(c => c.id === g.category);
+      return h('a', {class: 'card', href: 'gallery.html?id=' + encodeURIComponent(g.id)},
+        h('div', {class: 'ph'}), img(g.cover, g.title),
+        h('div', {class: 'card-info'},
+          h('span', {}, (cat ? cat.name : '') + ' · ' + fmt(g.date)),
+          h('strong', {}, g.title)));
+    }) : [h('p', {class: 'empty'}, 'No galleries here yet. Check back soon.')]));
   }
-
-  /* Black backgrounds only. Photos and layout are untouched */
-  header.top { background: rgba(0,0,0,.85) !important; border-bottom: 1px solid #14295c; }
-  header.top a { color: var(--navy) !important; }
-  .band, .foot { background: #000 !important; color: var(--ink) !important; }
-  .about, .contact { background: #07090f !important; }
-  h2, h3 { color: #fff !important; }
-  .hero-text p { color: #fff !important; }
-  .foot { color: #9ab0dd !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px) !important; }
-
-  /* Blue to light blue wave on SHUAFX */
-  .hero-text h1, header.top .mark {
-    background: linear-gradient(90deg, #1e5eff, #7ec3ff, #d6ecff, #7ec3ff, #1e5eff) !important;
-    background-size: 300% 100% !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    color: transparent !important;
-    text-shadow: none !important;
-    animation: wave 6s linear infinite !important;
-  }
-  @keyframes wave { from { background-position: 0% 0; } to { background-position: 300% 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-text h1, header.top .mark { animation: none !important; }
-  }
-
-  /* Filter buttons and cards: colors only */
-  .chips button {
-    background: transparent !important; color: var(--navy) !important;
-    border: 1.5px solid var(--blue) !important;
-    -webkit-appearance: none; appearance: none;
-  }
-  .chips button.on { background: var(--blue) !important; color: #fff !important; }
-  .card { background: #0b0f1a !important; color: var(--ink) !important; border: 1px solid #14295c; }
-  .card-info span { color: #7ec3ff !important; }
-  .card-info strong { color: #fff !important; }
-  .empty { color: #8fa3cc !important; }
-
-  /* Contact */
-  .email { background: var(--blue) !important; color: #fff !important; text-decoration: none; }
-  .contact a:not(.email) { color: #7ec3ff !important; }
-</style>
+  draw();
+});
+$('#yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
