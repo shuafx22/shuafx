@@ -1,3 +1,6 @@
+Here's the full file with both new galleries added. Replace the placeholders (`date`, `lightroom`, `cover`) with your real info.
+
+```json
 {
   "site": {
     "tagline": "Sports photographer · CCDS · Cincinnati, Ohio",
@@ -101,6 +104,31 @@
       "lightroom": "https://lightroom.adobe.com/shares/e637ab4b40ed4ad398d09af5449aaa9f",
       "cover": "Images/varboy1.jpg",
       "photos": []
+    },
+    {
+      "id": "jv-vs-mvca",
+      "title": "CCDS JV vs. MVCA",
+      "category": "jv",
+      "teams": "CCDS JV vs. MVCA",
+      "date": "YYYY-MM-DD",
+      "description": "CCDS JV vs. MVCA, 2026-27 season.",
+      "lightroom": "PASTE_LIGHTROOM_LINK_HERE",
+      "cover": "Images/REPLACE_ME.jpg",
+      "photos": []
+    },
+    {
+      "id": "varsity-vs-mvca",
+      "title": "CCDS Varsity vs. MVCA",
+      "category": "varsity-men",
+      "teams": "CCDS Varsity vs. MVCA",
+      "date": "YYYY-MM-DD",
+      "description": "CCDS Varsity vs. MVCA, 2026-27 season.",
+      "lightroom": "PASTE_LIGHTROOM_LINK_HERE",
+      "cover": "Images/REPLACE_ME.jpg",
+      "photos": []
     }
   ]
 }
+```
+
+If the varsity game was the women's team, change that entry's `category` to `"varsity-women"`.
