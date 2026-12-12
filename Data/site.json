@@ -12,13 +12,14 @@
     "photo": "Images/about.jpg",
     "alt": "Shua photographing a game",
     "paragraphs": [
-      "My name is Joshua/Shua, and I'm a 15-year-old sophomore and up-and-coming sports photographer currently shooting for my high school, CCDS.",
+      "My name is Joshua/Shua, and I'm a up-and-coming sports photographer currently shooting for my school, CCDS.",
       "I'm passionate about photography and capturing the energy, emotions, and biggest moments in sports. I enjoy being able to tell a story through my photos and give people a different perspective on the games and athletes I photograph.",
       "As I continue developing my photography skills, I'm also very interested in pursuing a future career in sports marketing, sports media, and videography. My long-term goal is to work with larger organizations, major corporations, and professional sports teams.",
       "When I'm not photographing games, I'm usually listening to music, lifting, playing video games, talking or hanging out with friends, or exploring a new hobby or passion. I also enjoy learning new things and spending time in my long-running Minecraft world.",
       "SHUAFX is where I showcase my photography, share my work, and continue building my experience in the sports media industry."
     ]
   },
+ "featuredHeading": "Shua's Picks",
   "featured": [
     {
       "src": "Images/featured1.JPG",
@@ -124,5 +125,25 @@
       "cover": "Images/teamvar1.jpg",
       "photos": []
     }
-  ]
-}
+    {
+      "id": "jv-vs-ccs",
+      "title": "CCDS JV vs. CCS",
+      "category": "jv",
+      "teams": "CCDS JV vs. CCS",
+      "date": "2026-12-11",
+      "description": "CCDS JV vs. CCS, 2026-27 season.",
+      "lightroom": "https://lightroom.adobe.com/shares/b64039a99b824ae0814c4482fec7a7fd",
+      "cover": "Images/omaura.jpg",
+      "photos": []
+    },
+    {
+      "id": "varsity-vs-ccs",
+      "title": "CCDS Varsity vs. CCS",
+      "category": "varsity-men",
+      "teams": "CCDS Varsity vs. CCS",
+      "date": "2026-12-11",
+      "description": "CCDS Varsity vs. CCS, 2026-27 season.",
+      "lightroom": "https://lightroom.adobe.com/shares/46a699ca94184f1caffa3723e5782b00",
+      "cover": "Images/levaur.jpg",
+      "photos": []
+    }
